@@ -1,0 +1,11 @@
+ name: Windows check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check Windows runner
+        run: Write-Host "Running on Windows"
