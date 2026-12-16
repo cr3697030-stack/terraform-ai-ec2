@@ -2,11 +2,18 @@ name: Windows runner test
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   runner-test:
     runs-on: [self-hosted, Windows, X64]
     steps:
-      - name: Check runner
-        shell: pwsh
-        run: Write-Host "Windows runner is working"
+      - name: Check Windows runner
+        shell: cmd
+        run: echo-Windows Runner is working
+
+     - name: Check Terraform
+       shell: cmd
+       run: terraform version
