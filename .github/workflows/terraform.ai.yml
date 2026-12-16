@@ -1,24 +1,28 @@
-name: Windows runner test
+name: Terraform LocalStack EC2
 
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+push:
+branches:
+- main
+workflow_dispatch:
 
 jobs:
-  runner-test:
-    runs-on: [self-hosted, Windows, X64]
-    steps:
-      - name: Check Windows runner
-        shell: cmd
-        run: echo Windows runner is working
+terraform:
+name: Terraform CI/CD
+runs-on: [self-hosted, Windows, X64]
 
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_wrapper: false
+steps:
+- name: Checkout Repository
+  uses: actions/checkout@v4
 
-      - name: Check Terraform
-        shell: powershell -ExecutionPolicy Bypass -File {0}
-        run: terraform.exe version
+  - name: Setup Terraform
+    uses: hashicorp/setup-terraform@v3
+
+  - name: Terraform Init
+    run:  terraform init
+
+  - name: Terraform Validate
+    run:  terraform validate
+
+  - name: Terraform Plan
+    run:  terraform plan
