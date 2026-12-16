@@ -1,11 +1,29 @@
- name: Windows check
-
+ name: Terraform LocalStack CI
 on:
-  workflow_dispatch:
-
+push:
+branches:
+  workflow_dispatch
+  
 jobs:
-  windows:
-    runs-on: windows-latest
+terraform:
+    runs-on: [self-hosted,windows, X64]
     steps:
-      - name: Check Windows runner
-        run: Write-Host "Running on Windows"
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Terraform Version
+        run:  terraform version
+        shell: powershell
+
+      - name: Terraform Init
+        run:  terraform init
+        shell: powershell
+
+      - name: Terraform Validate
+        run:  terraform validate
+        shell: powershell
+
+      - name: Terraform Plan
+        run:  terraform plan
+        shell: powershell
+      
