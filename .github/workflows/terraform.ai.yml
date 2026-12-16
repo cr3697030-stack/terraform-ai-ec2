@@ -14,6 +14,10 @@ jobs:
         shell: cmd
         run: echo Windows runner is working
 
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
       - name: Check Terraform
         shell: cmd
         run: terraform version
+
