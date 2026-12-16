@@ -12,8 +12,8 @@ jobs:
     steps:
       - name: Check Windows runner
         shell: cmd
-        run: echo-Windows Runner is working
+        run: echo Windows runner is working
 
-     - name: Check Terraform
-       shell: cmd
-       run: terraform version
+      - name: Check Terraform
+        shell: cmd
+        run: terraform version
