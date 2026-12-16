@@ -1,29 +1,12 @@
- name: Terraform LocalStack CI
+name: Windows runner test
+
 on:
-push:
-branches:
-  workflow_dispatch
-  
+  workflow_dispatch:
+
 jobs:
-terraform:
-    runs-on: [self-hosted,windows, X64]
+  runner-test:
+    runs-on: [self-hosted, Windows, X64]
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Terraform Version
-        run:  terraform version
-        shell: powershell
-
-      - name: Terraform Init
-        run:  terraform init
-        shell: powershell
-
-      - name: Terraform Validate
-        run:  terraform validate
-        shell: powershell
-
-      - name: Terraform Plan
-        run:  terraform plan
-        shell: powershell
-      
+      - name: Check runner
+        shell: pwsh
+        run: Write-Host "Windows runner is working"
