@@ -1,28 +1,33 @@
 name: Terraform LocalStack EC2
 
 on:
-push:
-branches:
-- main
-workflow_dispatch:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
-terraform:
-name: Terraform CI/CD
-runs-on: [self-hosted, Windows, X64]
+  terraform:
+    name: Terraform CI/CD
+    runs-on: [self-hosted, Windows, X64]
 
-steps:
-- name: Checkout Repository
-  uses: actions/checkout@v4
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-  - name: Setup Terraform
-    uses: hashicorp/setup-terraform@v3
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
 
-  - name: Terraform Init
-    run:  terraform init
+      - name: Terraform Init
+        shell: cmd
+        run: terraform init
 
-  - name: Terraform Validate
-    run:  terraform validate
+      - name: Terraform Validate
+        shell: cmd
+        run: terraform validate
 
-  - name: Terraform Plan
-    run:  terraform plan
+      - name: Terraform Plan
+        shell: cmd
+        run: terraform plan
